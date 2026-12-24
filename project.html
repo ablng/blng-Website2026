@@ -139,6 +139,13 @@
     .newsletter-modal-bar { min-height: 44px; padding: 6px 8px 0; }
     .newsletter-form-frame { height: 770px; }
   }
+  @media (prefers-color-scheme: dark) {
+    .newsletter-modal-box { background: #191919; border-color: rgba(255, 255, 255, 0.14); }
+    .newsletter-modal-bar { background: #191919; }
+    .newsletter-modal-close,
+    .newsletter-modal-close:hover { color: #f0efed; }
+    .newsletter-form-frame { background: #191919; }
+  }
   /* ─── SCROLL REVEAL ─── */
   .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
   .js-loaded .reveal { opacity: 0; transform: translateY(16px); }
