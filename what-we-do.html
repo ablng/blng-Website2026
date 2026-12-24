@@ -116,8 +116,10 @@
   /* ─── CLIENTS ─── */
   .clients { padding: 96px 48px 96px 80px; border-top: 2px solid rgba(28,28,26,0.08); }
   .clients-intro { font-size: 1.75rem; line-height: 1.88; color: var(--charcoal); margin-bottom: 56px; white-space: nowrap; }
-  .clients-list { columns: 4; column-gap: 48px; list-style: none; }
-  .clients-list li { font-size: 1.6rem; line-height: 2.1; color: var(--charcoal); break-inside: avoid; }
+  .clients-list { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: 48px; row-gap: 0; list-style: none; }
+  .clients-list li { font-size: 1.6rem; line-height: 2.1; color: var(--charcoal); min-width: 0; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+  .clients-list:not(.expanded) li.clients-extra { display: none; }
+  .clients-more-btn { margin-top: 40px; }
 
   /* ─── FOOTER ─── */
   footer { border-top: 2px solid rgba(28,28,26,0.1); padding: 56px 60px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; flex-shrink: 0; margin-top: auto; }
@@ -149,7 +151,8 @@
   @media (max-width: 1024px) {
     #nav-logo img { width: 401px; }
     .service-entry { gap: 0 48px; }
-    .clients-list { columns: 3; }
+    .clients-list { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(7, auto); }
+    .clients-list.expanded { grid-template-rows: repeat(14, auto); }
   }
   @media (max-width: 700px) {
     #nav-logo img { width: 298px; }
@@ -170,8 +173,10 @@
     .covers-list li { font-size: 1.4rem; padding-left: 22px; }
     .clients { padding: 64px 24px; }
     .clients-intro { font-size: 1.5rem; margin-bottom: 40px; }
-    .clients-list { columns: 2; column-gap: 24px; }
-    .clients-list li { font-size: 1.4rem; line-height: 2.0; }
+    .clients-list { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(10, auto); column-gap: 24px; }
+    .clients-list.expanded { grid-template-rows: repeat(21, auto); }
+    .clients-list li { font-size: 1.25rem; line-height: 2.0; }
+    .clients-more-btn { margin-top: 32px; }
     footer { grid-template-columns: 1fr; gap: 20px; padding: 40px 24px; }
     .footer-middle { text-align: left; }
     .footer-right { text-align: left; }
@@ -187,8 +192,8 @@
     .service-entry { padding: 40px 16px; }
     .service-name { font-size: clamp(2.0rem, 6vw, 2.8rem); }
     .clients { padding: 48px 16px; }
-    .clients-list { columns: 2; column-gap: 16px; }
-    .clients-list li { font-size: 1.3rem; }
+    .clients-list { grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
+    .clients-list li { font-size: 1.15rem; }
     footer { padding: 28px 16px; }
   }
 
@@ -255,6 +260,9 @@
 <section class="clients reveal" id="clients-section">
   <h2 class="service-name" style="margin-bottom: 56px;">Selected Clients</h2>
   <ul class="clients-list" id="clients-list"></ul>
+  <button class="more-btn clients-more-btn" id="clients-more-btn" type="button" aria-expanded="false" aria-controls="clients-list">
+    <span class="btn-label">More</span> <span class="btn-arrow">↓</span>
+  </button>
 </section>
 
 <!-- ─── FOOTER ─── -->
@@ -509,17 +517,56 @@
   }
 
   // ─── RENDER: CLIENTS ───
+  var CLIENTS_PREVIEW_COUNT = 20;
+
+  function clientsColumnCount() {
+    if (window.innerWidth <= 700) return 2;
+    if (window.innerWidth <= 1024) return 3;
+    return 4;
+  }
+
+  function layoutClientsList() {
+    var list = document.getElementById('clients-list');
+    if (!list) return;
+    var expanded = list.classList.contains('expanded');
+    var visible = expanded ? list.children.length : Math.min(CLIENTS_PREVIEW_COUNT, list.children.length);
+    var cols = clientsColumnCount();
+    var rows = Math.max(1, Math.ceil(visible / cols));
+    list.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    list.style.gridTemplateRows = 'repeat(' + rows + ', auto)';
+  }
+
   function renderClients(data) {
     var list = document.getElementById('clients-list');
+    var moreBtn = document.getElementById('clients-more-btn');
     if (!list) return;
 
     var clients = data.clients || [];
     var html = '';
-    clients.forEach(function(c) {
-      html += '<li>' + escHtml(c) + '</li>\n';
+    clients.forEach(function(c, i) {
+      var extra = i >= CLIENTS_PREVIEW_COUNT ? ' class="clients-extra"' : '';
+      html += '<li' + extra + '>' + escHtml(c) + '</li>\n';
     });
     list.innerHTML = html;
+    layoutClientsList();
 
+    if (moreBtn) {
+      if (clients.length <= CLIENTS_PREVIEW_COUNT) {
+        moreBtn.style.display = 'none';
+      } else {
+        moreBtn.style.display = '';
+        moreBtn.addEventListener('click', function() {
+          var isOpen = list.classList.toggle('expanded');
+          moreBtn.classList.toggle('open', isOpen);
+          moreBtn.setAttribute('aria-expanded', isOpen);
+          moreBtn.querySelector('.btn-label').textContent = isOpen ? 'Less' : 'More';
+          moreBtn.querySelector('.btn-arrow').textContent = isOpen ? '↑' : '↓';
+          layoutClientsList();
+        });
+      }
+    }
+
+    window.addEventListener('resize', layoutClientsList);
     bindCursorHover(document.getElementById('clients-section'));
   }
 
