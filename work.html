@@ -226,8 +226,8 @@
   }
 
   /* ─── MOBILE MENU ─── */
-  .menu-btn { display: none; background: none; border: none; padding: 0; flex-direction: column; align-items: center; justify-content: space-between; }
-  .menu-btn span { display: block; width: 32px; height: 3px; background: var(--charcoal); }
+  .menu-btn { display: none; background: none; border: none; padding: 8px; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+  .menu-btn span { display: block; width: 26px; height: 3px; background: var(--charcoal); }
   .mobile-menu { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; padding: 0 24px 28px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; overflow-y: auto; }
   .mobile-menu.open { opacity: 1; pointer-events: all; }
   .mobile-menu-header { display: none; }
@@ -237,28 +237,14 @@
   .mobile-menu-links { list-style: none; display: flex; flex-direction: column; gap: 20px; margin-top: 48px; }
   .mobile-menu-links a { font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; text-transform: none; text-decoration: none; color: var(--charcoal); font-family: 'DM Sans', sans-serif; }
   .mobile-menu-links a.active { color: var(--green); font-weight: 700; }
-  body.menu-open nav { z-index: 600; }
+  body.menu-open nav { z-index: 600; background: #D98E6A; border-bottom-color: transparent; }
   @media (max-width: 1280px) {
     .nav-links { display: none !important; }
     .menu-btn { display: flex; }
   }
-  @media (max-width: 1280px) {
-    .menu-btn { height: 90px; transform: translateY(-14px); }
-    .menu-btn span { width: 56px; height: 4.5px; }
-  }
-  @media (max-width: 1024px) {
-    .menu-btn { height: 74px; transform: translateY(-12px); }
-    .menu-btn span { width: 48px; height: 4px; }
-  }
-  @media (max-width: 700px) {
-    .menu-btn { height: 55px; transform: translateY(-9px); }
-    .menu-btn span { width: 40px; height: 3.5px; }
-  }
   @media (max-width: 480px) {
     .mobile-menu { padding-left: 16px; padding-right: 16px; }
     .mobile-menu-links { margin-top: 36px; gap: 16px; }
-    .menu-btn { height: 41px; transform: translateY(-6px); }
-    .menu-btn span { width: 32px; height: 3px; }
   }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -812,7 +798,7 @@
     if (nav) menu.style.paddingTop = nav.offsetHeight + 'px';
   }
   function openMenu()  {
-    menu.style.background = colors[Math.floor(Math.random()*colors.length)];
+    menu.style.background = '#D98E6A';
     syncMenuOffset();
     menu.classList.add('open');
     document.body.classList.add('menu-open');
