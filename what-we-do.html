@@ -116,8 +116,11 @@
   /* ─── CLIENTS ─── */
   .clients { padding: 96px 48px 96px 80px; border-top: 2px solid rgba(28,28,26,0.08); }
   .clients-intro { font-size: 1.75rem; line-height: 1.88; color: var(--charcoal); margin-bottom: 56px; white-space: nowrap; }
-  .clients-list { columns: 4; column-gap: 48px; list-style: none; }
-  .clients-list li { font-size: 1.6rem; line-height: 2.1; color: var(--charcoal); break-inside: avoid; }
+  .clients-list { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 48px; align-items: start; }
+  .clients-col { list-style: none; min-width: 0; }
+  .clients-col li { font-size: 1.5rem; line-height: 1.35; color: var(--charcoal); overflow-wrap: break-word; word-break: normal; hyphens: manual; margin-bottom: 0.85em; }
+  .clients-col li:last-child { margin-bottom: 0; }
+  .clients-more-btn { margin-top: 40px; }
 
   /* ─── FOOTER ─── */
   footer { border-top: 2px solid rgba(28,28,26,0.1); padding: 56px 60px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; flex-shrink: 0; margin-top: auto; }
@@ -128,12 +131,18 @@
   footer a:hover { color: var(--terracotta); }
 
   /* ─── NEWSLETTER MODAL ─── */
-  .newsletter-modal { position: fixed; inset: 0; z-index: 600; display: none; align-items: center; justify-content: center; background: rgba(28,28,26,0.6); padding: 24px; overflow-y: auto; }
+  .newsletter-modal { position: fixed; inset: 0; z-index: 600; display: none; align-items: flex-start; justify-content: center; background: rgba(28,28,26,0.6); padding: 24px; overflow-x: hidden; overflow-y: auto; }
   .newsletter-modal.open { display: flex; }
-  .newsletter-modal-box { background: var(--porcelain); max-width: 560px; width: 100%; padding: 40px 40px; position: relative; margin: auto; }
-  .newsletter-modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.4rem; color: var(--charcoal); }
-  .newsletter-modal-box .hs-form-frame { min-height: 665px !important; overflow: hidden; }
-  .newsletter-modal-box .hs-form-frame iframe { width: calc(100% + 24px) !important; height: calc(100% + 24px) !important; }
+  .newsletter-modal-box { background: var(--porcelain); max-width: 560px; width: 100%; padding: 0; position: relative; margin: auto; border: 2px solid rgba(28,28,26,0.12); display: flex; flex-direction: column; overflow: hidden; }
+  .newsletter-modal-bar { display: flex; justify-content: flex-end; align-items: center; min-height: 48px; padding: 8px 10px 0; flex-shrink: 0; background: var(--porcelain); }
+  .newsletter-modal-close { background: none; border: none; width: 36px; height: 36px; font-size: 1.35rem; line-height: 1; color: var(--charcoal); font-family: 'DM Sans', sans-serif; }
+  .newsletter-modal-close:hover { color: var(--terracotta); }
+  .newsletter-form-frame { display: block; width: 100%; height: 740px; border: 0; background: #fff; }
+  @media (max-width: 700px) {
+    .newsletter-modal { padding: 12px; }
+    .newsletter-modal-bar { min-height: 44px; padding: 6px 8px 0; }
+    .newsletter-form-frame { height: 770px; }
+  }
   /* ─── SCROLL REVEAL ─── */
   .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
   .js-loaded .reveal { opacity: 0; transform: translateY(16px); }
@@ -143,7 +152,7 @@
   @media (max-width: 1024px) {
     #nav-logo img { width: 401px; }
     .service-entry { gap: 0 48px; }
-    .clients-list { columns: 3; }
+    .clients-list { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 700px) {
     #nav-logo img { width: 298px; }
@@ -164,8 +173,9 @@
     .covers-list li { font-size: 1.4rem; padding-left: 22px; }
     .clients { padding: 64px 24px; }
     .clients-intro { font-size: 1.5rem; margin-bottom: 40px; }
-    .clients-list { columns: 2; column-gap: 24px; }
-    .clients-list li { font-size: 1.4rem; line-height: 2.0; }
+    .clients-list { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+    .clients-col li { font-size: 1.25rem; line-height: 1.35; margin-bottom: 0.8em; }
+    .clients-more-btn { margin-top: 32px; }
     footer { grid-template-columns: 1fr; gap: 20px; padding: 40px 24px; }
     .footer-middle { text-align: left; }
     .footer-right { text-align: left; }
@@ -181,8 +191,8 @@
     .service-entry { padding: 40px 16px; }
     .service-name { font-size: clamp(2.0rem, 6vw, 2.8rem); }
     .clients { padding: 48px 16px; }
-    .clients-list { columns: 2; column-gap: 16px; }
-    .clients-list li { font-size: 1.3rem; }
+    .clients-list { grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
+    .clients-col li { font-size: 1.15rem; line-height: 1.35; margin-bottom: 0.75em; }
     footer { padding: 28px 16px; }
   }
 
@@ -248,7 +258,10 @@
 <!-- ─── CLIENTS ─── -->
 <section class="clients reveal" id="clients-section">
   <h2 class="service-name" style="margin-bottom: 56px;">Selected Clients</h2>
-  <ul class="clients-list" id="clients-list"></ul>
+  <div class="clients-list" id="clients-list"></div>
+  <button class="more-btn clients-more-btn" id="clients-more-btn" type="button" aria-expanded="false" aria-controls="clients-list">
+    <span class="btn-label">More</span> <span class="btn-arrow">↓</span>
+  </button>
 </section>
 
 <!-- ─── FOOTER ─── -->
@@ -266,34 +279,20 @@
     &copy; 2027 blng studio
   </div>
 </footer>
-<div id="newsletter-modal" class="newsletter-modal">
+<div id="newsletter-modal" class="newsletter-modal" role="dialog" aria-modal="true" aria-label="Newsletter signup">
   <div class="newsletter-modal-box">
-    <button id="newsletter-modal-close" class="newsletter-modal-close" aria-label="Close">✕</button>
-    <div class="hs-form-frame" data-region="eu1" data-form-id="b298049f-d109-41e4-8f54-7db0f6971155" data-portal-id="145903215"></div>
+    <div class="newsletter-modal-bar">
+      <button id="newsletter-modal-close" class="newsletter-modal-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <iframe class="newsletter-form-frame" src="https://almondine-guarantee-633.notion.site/ebd//4401bd1bfbc580929f82fca999519492" title="blng studio newsletter signup" width="100%" height="600" allowfullscreen></iframe>
   </div>
 </div>
-<script src="https://js-eu1.hsforms.net/forms/embed/145903215.js" defer></script>
 <script>
 (function() {
   'use strict';
   var modal = document.getElementById('newsletter-modal');
   var trigger = document.getElementById('newsletter-signup-trigger');
   var closeBtn = document.getElementById('newsletter-modal-close');
-  // HubSpot's embed script sets height on .hs-form-frame via inline JS with
-  // "important" priority, which beats any CSS rule we write. Keep forcing a
-  // safe floor so the box never collapses; overflow:hidden + an oversized
-  // iframe (in CSS) hides the native scrollbar without relying on exact
-  // height matching.
-  var frameWrap = document.querySelector('.newsletter-modal-box .hs-form-frame');
-  if (frameWrap) {
-    var enforceMinHeight = function() {
-      if (frameWrap.style.getPropertyValue('min-height') !== '665px') {
-        frameWrap.style.setProperty('min-height', '665px', 'important');
-      }
-    };
-    enforceMinHeight();
-    new MutationObserver(enforceMinHeight).observe(frameWrap, { attributes: true, attributeFilter: ['style'] });
-  }
   function openModal(e) {
     e.preventDefault();
     modal.classList.add('open');
@@ -307,6 +306,9 @@
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', function(e) {
     if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 })();
 </script>
@@ -514,17 +516,82 @@
   }
 
   // ─── RENDER: CLIENTS ───
+  var CLIENTS_PREVIEW_COUNT = 20;
+
+  function clientsColumnCount() {
+    if (window.innerWidth <= 700) return 2;
+    if (window.innerWidth <= 1024) return 3;
+    return 4;
+  }
+
+  var clientsCache = [];
+  var clientsExpanded = false;
+
+  function splitClientColumns(clients, cols, expanded) {
+    var preview = clients.slice(0, CLIENTS_PREVIEW_COUNT);
+    var rest = expanded ? clients.slice(CLIENTS_PREVIEW_COUNT) : [];
+    var columns = [];
+    var i;
+    for (i = 0; i < cols; i++) columns.push([]);
+    var previewPer = Math.max(1, Math.ceil(preview.length / cols));
+    preview.forEach(function(name, index) {
+      var col = Math.min(cols - 1, Math.floor(index / previewPer));
+      columns[col].push(name);
+    });
+    rest.forEach(function(name) {
+      var shortest = 0;
+      for (i = 1; i < cols; i++) {
+        if (columns[i].length < columns[shortest].length) shortest = i;
+      }
+      columns[shortest].push(name);
+    });
+    return columns;
+  }
+
+  function layoutClientsList() {
+    var list = document.getElementById('clients-list');
+    if (!list || !clientsCache.length) return;
+    var cols = clientsColumnCount();
+    var columns = splitClientColumns(clientsCache, cols, clientsExpanded);
+    var html = '';
+    columns.forEach(function(col) {
+      html += '<ul class="clients-col">\n';
+      col.forEach(function(name) {
+        html += '<li>' + escHtml(name) + '</li>\n';
+      });
+      html += '</ul>\n';
+    });
+    list.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    list.innerHTML = html;
+  }
+
   function renderClients(data) {
     var list = document.getElementById('clients-list');
+    var moreBtn = document.getElementById('clients-more-btn');
     if (!list) return;
 
-    var clients = data.clients || [];
-    var html = '';
-    clients.forEach(function(c) {
-      html += '<li>' + escHtml(c) + '</li>\n';
-    });
-    list.innerHTML = html;
+    clientsCache = data.clients || [];
+    clientsExpanded = false;
+    layoutClientsList();
 
+    if (moreBtn) {
+      if (clientsCache.length <= CLIENTS_PREVIEW_COUNT) {
+        moreBtn.style.display = 'none';
+      } else {
+        moreBtn.style.display = '';
+        moreBtn.addEventListener('click', function() {
+          clientsExpanded = !clientsExpanded;
+          moreBtn.classList.toggle('open', clientsExpanded);
+          moreBtn.setAttribute('aria-expanded', clientsExpanded);
+          moreBtn.querySelector('.btn-label').textContent = clientsExpanded ? 'Less' : 'More';
+          moreBtn.querySelector('.btn-arrow').textContent = clientsExpanded ? '↑' : '↓';
+          layoutClientsList();
+          bindCursorHover(document.getElementById('clients-section'));
+        });
+      }
+    }
+
+    window.addEventListener('resize', layoutClientsList);
     bindCursorHover(document.getElementById('clients-section'));
   }
 
