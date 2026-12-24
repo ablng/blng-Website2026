@@ -163,7 +163,13 @@
 
   /* ─── MOBILE MENU ─── */
   .menu-btn { display: none; background: none; border: none; padding: 8px; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
-  .menu-btn span { display: block; width: 26px; height: 3px; background: var(--charcoal); }
+  .menu-btn span { display: block; width: 26px; height: 3px; background: var(--charcoal); transform-origin: center; transition: transform 0.3s ease, opacity 0.3s ease; }
+  body.menu-open .menu-btn span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  body.menu-open .menu-btn span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  body.menu-open .menu-btn span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-btn span { transition: none; }
+  }
   .mobile-menu { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; padding: 0 24px 28px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; overflow-y: auto; }
   .mobile-menu.open { opacity: 1; pointer-events: all; }
   .mobile-menu-header { display: none; }
@@ -204,7 +210,7 @@
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html" class="active">Contact</a></li>
   </ul>
-  <button id="menu-btn" class="menu-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button id="menu-btn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- ─── HERO ─── -->
@@ -343,7 +349,6 @@
 <div id="mobile-menu" class="mobile-menu">
   <div class="mobile-menu-header">
     <a href="index.html" class="mobile-menu-logo" aria-label="blng studio home"><img src="brand_assets/blng-studio-crop.png" alt="blng studio (Bieling)"></a>
-    <button id="menu-close" class="mobile-menu-close" aria-label="Close menu">✕</button>
   </div>
   <ul class="mobile-menu-links">
     <li><a href="work.html">Work</a></li>
@@ -369,13 +374,19 @@
     menu.classList.add('open');
     document.body.classList.add('menu-open');
     document.body.style.overflow='hidden';
-    if (btn) btn.setAttribute('aria-label', 'Close menu');
+    if (btn) {
+      btn.setAttribute('aria-label', 'Close menu');
+      btn.setAttribute('aria-expanded', 'true');
+    }
   }
   function closeMenu() {
     menu.classList.remove('open');
     document.body.classList.remove('menu-open');
     document.body.style.overflow='';
-    if (btn) btn.setAttribute('aria-label', 'Open menu');
+    if (btn) {
+      btn.setAttribute('aria-label', 'Open menu');
+      btn.setAttribute('aria-expanded', 'false');
+    }
   }
   function toggleMenu() {
     if (menu.classList.contains('open')) closeMenu();
@@ -383,6 +394,9 @@
   }
   if (btn)   btn.addEventListener('click', toggleMenu);
   if (close) close.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+  });
   window.addEventListener('resize', function() {
     if (menu.classList.contains('open')) syncMenuOffset();
   });
