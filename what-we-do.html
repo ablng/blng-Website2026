@@ -116,9 +116,9 @@
   /* ─── CLIENTS ─── */
   .clients { padding: 96px 48px 96px 80px; border-top: 2px solid rgba(28,28,26,0.08); }
   .clients-intro { font-size: 1.75rem; line-height: 1.88; color: var(--charcoal); margin-bottom: 56px; white-space: nowrap; }
-  .clients-list { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: 48px; row-gap: 0; list-style: none; }
-  .clients-list li { font-size: 1.6rem; line-height: 2.1; color: var(--charcoal); min-width: 0; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
-  .clients-list:not(.expanded) li.clients-extra { display: none; }
+  .clients-list { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 48px; align-items: start; }
+  .clients-col { list-style: none; min-width: 0; }
+  .clients-col li { font-size: 1.5rem; line-height: 2.1; color: var(--charcoal); overflow-wrap: break-word; word-break: normal; hyphens: manual; }
   .clients-more-btn { margin-top: 40px; }
 
   /* ─── FOOTER ─── */
@@ -151,8 +151,7 @@
   @media (max-width: 1024px) {
     #nav-logo img { width: 401px; }
     .service-entry { gap: 0 48px; }
-    .clients-list { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(7, auto); }
-    .clients-list.expanded { grid-template-rows: repeat(14, auto); }
+    .clients-list { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 700px) {
     #nav-logo img { width: 298px; }
@@ -173,9 +172,8 @@
     .covers-list li { font-size: 1.4rem; padding-left: 22px; }
     .clients { padding: 64px 24px; }
     .clients-intro { font-size: 1.5rem; margin-bottom: 40px; }
-    .clients-list { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(10, auto); column-gap: 24px; }
-    .clients-list.expanded { grid-template-rows: repeat(21, auto); }
-    .clients-list li { font-size: 1.25rem; line-height: 2.0; }
+    .clients-list { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+    .clients-col li { font-size: 1.25rem; line-height: 2.0; }
     .clients-more-btn { margin-top: 32px; }
     footer { grid-template-columns: 1fr; gap: 20px; padding: 40px 24px; }
     .footer-middle { text-align: left; }
@@ -193,7 +191,7 @@
     .service-name { font-size: clamp(2.0rem, 6vw, 2.8rem); }
     .clients { padding: 48px 16px; }
     .clients-list { grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
-    .clients-list li { font-size: 1.15rem; }
+    .clients-col li { font-size: 1.15rem; }
     footer { padding: 28px 16px; }
   }
 
@@ -259,7 +257,7 @@
 <!-- ─── CLIENTS ─── -->
 <section class="clients reveal" id="clients-section">
   <h2 class="service-name" style="margin-bottom: 56px;">Selected Clients</h2>
-  <ul class="clients-list" id="clients-list"></ul>
+  <div class="clients-list" id="clients-list"></div>
   <button class="more-btn clients-more-btn" id="clients-more-btn" type="button" aria-expanded="false" aria-controls="clients-list">
     <span class="btn-label">More</span> <span class="btn-arrow">↓</span>
   </button>
@@ -525,15 +523,45 @@
     return 4;
   }
 
+  var clientsCache = [];
+  var clientsExpanded = false;
+
+  function splitClientColumns(clients, cols, expanded) {
+    var preview = clients.slice(0, CLIENTS_PREVIEW_COUNT);
+    var rest = expanded ? clients.slice(CLIENTS_PREVIEW_COUNT) : [];
+    var columns = [];
+    var i;
+    for (i = 0; i < cols; i++) columns.push([]);
+    var previewPer = Math.max(1, Math.ceil(preview.length / cols));
+    preview.forEach(function(name, index) {
+      var col = Math.min(cols - 1, Math.floor(index / previewPer));
+      columns[col].push(name);
+    });
+    rest.forEach(function(name) {
+      var shortest = 0;
+      for (i = 1; i < cols; i++) {
+        if (columns[i].length < columns[shortest].length) shortest = i;
+      }
+      columns[shortest].push(name);
+    });
+    return columns;
+  }
+
   function layoutClientsList() {
     var list = document.getElementById('clients-list');
-    if (!list) return;
-    var expanded = list.classList.contains('expanded');
-    var visible = expanded ? list.children.length : Math.min(CLIENTS_PREVIEW_COUNT, list.children.length);
+    if (!list || !clientsCache.length) return;
     var cols = clientsColumnCount();
-    var rows = Math.max(1, Math.ceil(visible / cols));
+    var columns = splitClientColumns(clientsCache, cols, clientsExpanded);
+    var html = '';
+    columns.forEach(function(col) {
+      html += '<ul class="clients-col">\n';
+      col.forEach(function(name) {
+        html += '<li>' + escHtml(name) + '</li>\n';
+      });
+      html += '</ul>\n';
+    });
     list.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
-    list.style.gridTemplateRows = 'repeat(' + rows + ', auto)';
+    list.innerHTML = html;
   }
 
   function renderClients(data) {
@@ -541,27 +569,23 @@
     var moreBtn = document.getElementById('clients-more-btn');
     if (!list) return;
 
-    var clients = data.clients || [];
-    var html = '';
-    clients.forEach(function(c, i) {
-      var extra = i >= CLIENTS_PREVIEW_COUNT ? ' class="clients-extra"' : '';
-      html += '<li' + extra + '>' + escHtml(c) + '</li>\n';
-    });
-    list.innerHTML = html;
+    clientsCache = data.clients || [];
+    clientsExpanded = false;
     layoutClientsList();
 
     if (moreBtn) {
-      if (clients.length <= CLIENTS_PREVIEW_COUNT) {
+      if (clientsCache.length <= CLIENTS_PREVIEW_COUNT) {
         moreBtn.style.display = 'none';
       } else {
         moreBtn.style.display = '';
         moreBtn.addEventListener('click', function() {
-          var isOpen = list.classList.toggle('expanded');
-          moreBtn.classList.toggle('open', isOpen);
-          moreBtn.setAttribute('aria-expanded', isOpen);
-          moreBtn.querySelector('.btn-label').textContent = isOpen ? 'Less' : 'More';
-          moreBtn.querySelector('.btn-arrow').textContent = isOpen ? '↑' : '↓';
+          clientsExpanded = !clientsExpanded;
+          moreBtn.classList.toggle('open', clientsExpanded);
+          moreBtn.setAttribute('aria-expanded', clientsExpanded);
+          moreBtn.querySelector('.btn-label').textContent = clientsExpanded ? 'Less' : 'More';
+          moreBtn.querySelector('.btn-arrow').textContent = clientsExpanded ? '↑' : '↓';
           layoutClientsList();
+          bindCursorHover(document.getElementById('clients-section'));
         });
       }
     }
