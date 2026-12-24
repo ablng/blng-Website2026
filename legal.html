@@ -88,12 +88,18 @@
   footer a:hover { color: var(--terracotta); }
 
   /* ─── NEWSLETTER MODAL ─── */
-  .newsletter-modal { position: fixed; inset: 0; z-index: 600; display: none; align-items: center; justify-content: center; background: rgba(28,28,26,0.6); padding: 24px; overflow-y: auto; }
+  .newsletter-modal { position: fixed; inset: 0; z-index: 600; display: none; align-items: flex-start; justify-content: center; background: rgba(28,28,26,0.6); padding: 24px; overflow-x: hidden; overflow-y: auto; }
   .newsletter-modal.open { display: flex; }
-  .newsletter-modal-box { background: var(--porcelain); max-width: 560px; width: 100%; padding: 40px 40px; position: relative; margin: auto; }
-  .newsletter-modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 1.4rem; color: var(--charcoal); }
-  .newsletter-modal-box .hs-form-frame { min-height: 665px !important; overflow: hidden; }
-  .newsletter-modal-box .hs-form-frame iframe { width: calc(100% + 24px) !important; height: calc(100% + 24px) !important; }
+  .newsletter-modal-box { background: var(--porcelain); max-width: 560px; width: 100%; padding: 0; position: relative; margin: auto; border: 2px solid rgba(28,28,26,0.12); display: flex; flex-direction: column; overflow: hidden; }
+  .newsletter-modal-bar { display: flex; justify-content: flex-end; align-items: center; min-height: 48px; padding: 8px 10px 0; flex-shrink: 0; background: var(--porcelain); }
+  .newsletter-modal-close { background: none; border: none; width: 36px; height: 36px; font-size: 1.35rem; line-height: 1; color: var(--charcoal); font-family: 'DM Sans', sans-serif; }
+  .newsletter-modal-close:hover { color: var(--terracotta); }
+  .newsletter-form-frame { display: block; width: 100%; height: 740px; border: 0; background: #fff; }
+  @media (max-width: 700px) {
+    .newsletter-modal { padding: 12px; }
+    .newsletter-modal-bar { min-height: 44px; padding: 6px 8px 0; }
+    .newsletter-form-frame { height: 770px; }
+  }
   /* ─── SCROLL REVEAL ─── */
   .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
   .js-loaded .reveal { opacity: 0; transform: translateY(16px); }
@@ -241,34 +247,20 @@
     &copy; 2027 blng studio
   </div>
 </footer>
-<div id="newsletter-modal" class="newsletter-modal">
+<div id="newsletter-modal" class="newsletter-modal" role="dialog" aria-modal="true" aria-label="Newsletter signup">
   <div class="newsletter-modal-box">
-    <button id="newsletter-modal-close" class="newsletter-modal-close" aria-label="Close">✕</button>
-    <div class="hs-form-frame" data-region="eu1" data-form-id="b298049f-d109-41e4-8f54-7db0f6971155" data-portal-id="145903215"></div>
+    <div class="newsletter-modal-bar">
+      <button id="newsletter-modal-close" class="newsletter-modal-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <iframe class="newsletter-form-frame" src="https://almondine-guarantee-633.notion.site/ebd//4401bd1bfbc580929f82fca999519492" title="blng studio newsletter signup" width="100%" height="600" allowfullscreen></iframe>
   </div>
 </div>
-<script src="https://js-eu1.hsforms.net/forms/embed/145903215.js" defer></script>
 <script>
 (function() {
   'use strict';
   var modal = document.getElementById('newsletter-modal');
   var trigger = document.getElementById('newsletter-signup-trigger');
   var closeBtn = document.getElementById('newsletter-modal-close');
-  // HubSpot's embed script sets height on .hs-form-frame via inline JS with
-  // "important" priority, which beats any CSS rule we write. Keep forcing a
-  // safe floor so the box never collapses; overflow:hidden + an oversized
-  // iframe (in CSS) hides the native scrollbar without relying on exact
-  // height matching.
-  var frameWrap = document.querySelector('.newsletter-modal-box .hs-form-frame');
-  if (frameWrap) {
-    var enforceMinHeight = function() {
-      if (frameWrap.style.getPropertyValue('min-height') !== '665px') {
-        frameWrap.style.setProperty('min-height', '665px', 'important');
-      }
-    };
-    enforceMinHeight();
-    new MutationObserver(enforceMinHeight).observe(frameWrap, { attributes: true, attributeFilter: ['style'] });
-  }
   function openModal(e) {
     e.preventDefault();
     modal.classList.add('open');
@@ -282,6 +274,9 @@
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', function(e) {
     if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 })();
 </script>
