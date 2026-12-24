@@ -824,8 +824,8 @@
     }
     return false;
   }
-  function startedInWorkThumbnails(target) {
-    return !!(target && target.closest && target.closest('.mp-item, .mp-hero, .mp-hero-track, .mp-hero-slide, .mp-list, .filters, #filter-bar, .filter-btn'));
+  function startedInExcludedMedia(target) {
+    return !!(target && target.closest && target.closest('.mp-hero, .mp-hero-track, .mp-hero-slide, .mp-hero-scrim, .mp-hero-dots, .filters, #filter-bar, .filter-btn'));
   }
   function syncMenuOffset() {
     if (nav) menu.style.paddingTop = nav.offsetHeight + 'px';
@@ -910,7 +910,7 @@
       return;
     }
     if (dx < 0) {
-      if (startedInWorkThumbnails(target) || isHorizontallyScrollable(target)) return;
+      if (startedInExcludedMedia(target) || isHorizontallyScrollable(target)) return;
       openMenu();
     }
   }, { passive: true });

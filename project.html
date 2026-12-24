@@ -619,8 +619,13 @@
     }
     return false;
   }
-  function startedInWorkThumbnails(target) {
-    return !!(target && target.closest && target.closest('.mp-item, .mp-hero, .mp-hero-track, .mp-hero-slide, .mp-list, .filters, #filter-bar, .filter-btn'));
+  function startedInExcludedMedia(target) {
+    if (!target || !target.closest) return false;
+    if (target.closest('.project-hero, #project-hero, #hero-placeholder, .hero-img, .project-gallery, #project-gallery, .g-masonry, .g-item, .g-img')) {
+      return true;
+    }
+    var img = target.closest('img');
+    return !!(img && !img.closest('#nav-logo, .mobile-menu-logo'));
   }
   function syncMenuOffset() {
     if (nav) menu.style.paddingTop = nav.offsetHeight + 'px';
@@ -705,7 +710,7 @@
       return;
     }
     if (dx < 0) {
-      if (startedInWorkThumbnails(target) || isHorizontallyScrollable(target)) return;
+      if (startedInExcludedMedia(target) || isHorizontallyScrollable(target)) return;
       openMenu();
     }
   }, { passive: true });
