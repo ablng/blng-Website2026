@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luft Privacy Policy — blng studio</title>
+
+<!-- SEO -->
+<meta name="description" content="Privacy policy for Luft, the breathing app for Android by blng studio.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://blng.studio/luft-privacy.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blng.studio/luft-privacy.html">
+<meta property="og:title" content="Luft Privacy Policy — blng studio">
+<meta property="og:description" content="Privacy policy for Luft, the breathing app for Android by blng studio.">
+<meta property="og:site_name" content="blng studio">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Luft Privacy Policy — blng studio">
+<meta name="twitter:description" content="Privacy policy for Luft, the breathing app for Android by blng studio.">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://blng.studio/luft-privacy.html",
+  "url": "https://blng.studio/luft-privacy.html",
+  "name": "Luft Privacy Policy — blng studio",
+  "isPartOf": { "@id": "https://blng.studio/#organization" }
+}
+</script>
+
+<style>
+  :root {
+    --charcoal:   #1C1C1A;
+    --porcelain:  #F8F6F3;
+    --terracotta: #D98E6A;
+    --mustard:    #FFC850;
+    --green:      #7A973F;
+    --page-bg:    #F8F6F3;
+    --label:      rgba(28,28,26,0.4);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--page-bg); color: var(--charcoal); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ─── CURSOR ─── */
+  #cursor      { position: fixed; width: 20px; height: 20px; background: var(--terracotta); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; opacity: 0; }
+  #cursor.cursor-outline { background-color: transparent; border: 2px solid var(--terracotta); }
+  #cursor.cursor-on-porcelain { background: #F8F6F3; }
+  #cursor.cursor-on-porcelain.cursor-outline { background-color: transparent; border-color: #F8F6F3; }
+
+  /* ─── NAV ─── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 12px 48px 12px 80px; display: flex; justify-content: space-between; align-items: center; background: var(--page-bg); border-bottom: 2px solid rgba(28,28,26,0.07); }
+  #nav-logo { display: block; text-decoration: none; opacity: 0.9; transition: opacity 0.25s; flex-shrink: 0; }
+  #nav-logo:hover { opacity: 1; }
+  #nav-logo img { width: 487px; display: block; }
+
+  /* ─── HERO ─── */
+  .hero { padding: 200px 48px 96px 80px; border-bottom: 2px solid rgba(28,28,26,0.08); }
+  .hero-heading { font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; color: var(--charcoal); max-width: 820px; }
+
+  /* ─── LEGAL CONTENT ─── */
+  .legal-body { padding: 80px 80px 100px; max-width: 860px; flex: 1 0 auto; }
+  .legal-section { padding: 48px 0; border-bottom: 2px solid rgba(28,28,26,0.08); }
+  .legal-section:last-child { border-bottom: none; }
+  .legal-section h2 { font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--label); margin-bottom: 20px; font-weight: 300; }
+  .legal-section p { font-size: 1.6rem; line-height: 1.85; color: var(--charcoal); margin-bottom: 10px; }
+  .legal-section p:last-child { margin-bottom: 0; }
+  .legal-section a { color: var(--charcoal); text-decoration: none; border-bottom: 2px solid rgba(28,28,26,0.2); transition: color 0.2s, border-color 0.2s; }
+  .legal-section a:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  /* ─── FOOTER ─── */
+  footer { border-top: 2px solid rgba(28,28,26,0.1); padding: 56px 60px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; flex-shrink: 0; margin-top: auto; }
+  .footer-address { font-size: 1.2rem; line-height: 1.9; color: var(--charcoal); letter-spacing: 0.04em; }
+  .footer-middle  { text-align: center; font-size: 1.2rem; line-height: 2; letter-spacing: 0.04em; color: var(--charcoal); }
+  .footer-right   { text-align: right; font-size: 1.2rem; line-height: 1.9; letter-spacing: 0.04em; color: var(--charcoal); }
+  footer a { color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+  footer a:hover { color: var(--terracotta); }
+
+  /* ─── NEWSLETTER MODAL ─── */
+  .newsletter-modal { position: fixed; inset: 0; z-index: 600; display: none; align-items: flex-start; justify-content: center; background: rgba(28,28,26,0.6); padding: 24px; overflow-x: hidden; overflow-y: auto; }
+  .newsletter-modal.open { display: flex; }
+  .newsletter-modal-box { background: var(--porcelain); max-width: 560px; width: 100%; padding: 0; position: relative; margin: auto; border: 2px solid rgba(28,28,26,0.12); display: flex; flex-direction: column; overflow: hidden; }
+  .newsletter-modal-bar { display: flex; justify-content: flex-end; align-items: center; min-height: 48px; padding: 8px 10px 0; flex-shrink: 0; background: var(--porcelain); }
+  .newsletter-modal-close { background: none; border: none; width: 36px; height: 36px; font-size: 1.35rem; line-height: 1; color: var(--charcoal); font-family: 'DM Sans', sans-serif; }
+  .newsletter-modal-close:hover { color: var(--terracotta); }
+  .newsletter-form-frame { display: block; width: 100%; height: 740px; border: 0; background: #fff; }
+  @media (max-width: 700px) {
+    .newsletter-modal { padding: 12px; }
+    .newsletter-modal-bar { min-height: 44px; padding: 6px 8px 0; }
+    .newsletter-form-frame { height: 770px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .newsletter-modal-box { background: #191919; border-color: rgba(255, 255, 255, 0.14); }
+    .newsletter-modal-bar { background: #191919; }
+    .newsletter-modal-close,
+    .newsletter-modal-close:hover { color: #f0efed; }
+    .newsletter-form-frame { background: #191919; }
+  }
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .js-loaded .reveal { opacity: 0; transform: translateY(16px); }
+  .js-loaded .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    #nav-logo img { width: 401px; }
+    .legal-body { padding: 64px 48px 80px; }
+  }
+  @media (max-width: 700px) {
+    #nav-logo img { width: 298px; }
+    nav { padding: 10px 20px 10px 24px; }
+    .hero { padding: 120px 24px 64px; }
+    .legal-body { padding: 48px 24px 72px; }
+    .legal-section p { font-size: 1.4rem; }
+    footer { grid-template-columns: 1fr; gap: 20px; padding: 40px 24px; }
+    .footer-middle { text-align: left; }
+    .footer-right { text-align: left; }
+  }
+  @media (max-width: 480px) {
+    #nav-logo img { width: 220px; }
+    nav { padding: 8px 14px 8px 16px; }
+    .hero { padding: 96px 16px 48px; }
+    .legal-body { padding: 36px 16px 56px; }
+    footer { padding: 28px 16px; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="index.html" id="nav-logo" aria-label="blng studio home"><img src="brand_assets/blng-studio-crop.png" alt="blng studio (Bieling)"></a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero reveal">
+  <h1 class="hero-heading">Luft<br>Privacy Policy</h1>
+</section>
+
+<!-- ─── LEGAL CONTENT ─── -->
+<main class="legal-body">
+
+  <div class="legal-section reveal">
+    <h2>In short</h2>
+    <p>Luft is a breathing app for Android. It has no account, no ads and no tracking, and it has no internet access. We do not collect any data through the app.</p>
+    <p>This policy applies from 30 December 2026.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Who we are</h2>
+    <p>Luft is published by BIELING LTD, trading as blng studio, Company No. 14298710, registered in England and Wales.</p>
+    <p>Registered office: 3 Dericote Street, London E8 4PG, UK</p>
+    <p>Contact: <a href="mailto:info@blng.studio">info@blng.studio</a></p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>What stays on your phone</h2>
+    <p>Luft saves your settings and your sessions: date, time, pattern, length and number of breaths. This stays on your phone. We cannot see it, and it is not copied to the cloud.</p>
+    <p>If you choose Back up in the settings, Luft saves a file where you want it. If you set up a new phone directly from your old one, Android can move your Luft history to it.</p>
+    <p>You can delete single sessions in the history. To delete everything, clear the app’s storage in Android’s settings or remove the app.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Buying the full version</h2>
+    <p>Google Play handles the payment. We never receive your card or bank details. Google shows us order information such as the product, date, country and price, which we need for our accounts. Google’s own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to the payment.</p>
+    <p>Luft asks the Google Play app on your phone whether the full version was bought, and remembers the answer on your phone.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Feedback form</h2>
+    <p>Send feedback opens a form in your browser. Luft copies the app version, phone model and Android version so you can paste them in. Nothing is sent unless you submit the form.</p>
+    <p>The form is run by Notion on our behalf. We use what you send only to answer you and improve Luft, based on our legitimate interest in fixing and improving the app. We keep it for as long as we need it for that, and delete it sooner if you ask. Notion’s <a href="https://www.notion.com/trust/privacy-policy" target="_blank" rel="noopener">privacy policy</a> explains how it handles data.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Permissions</h2>
+    <p>Vibration gives you the breathing cues. Keeping the phone awake and running in the background let a session you started carry on with the screen locked. It stops by itself at the end.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Children</h2>
+    <p>Luft is not aimed at children under 13.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Your rights</h2>
+    <p>You can ask us for a copy of the personal data we hold about you, or ask us to correct or delete it. Write to <a href="mailto:info@blng.studio">info@blng.studio</a>.</p>
+    <p>If you are unhappy with how we handle your data, you can complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner’s Office</a> in the UK, or to the data protection authority where you live.</p>
+  </div>
+
+  <div class="legal-section reveal">
+    <h2>Changes</h2>
+    <p>If this policy changes, we will update this page and the date at the top. Our <a href="legal.html">legal notice</a> covers this website.</p>
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-address">3 Dericote Street,<br>London E8 4PG,<br>United Kingdom</div>
+  <div class="footer-middle">
+    <a href="mailto:info@blng.studio">info@blng.studio</a><br>
+    <a href="tel:+442030262770">+44 20 3026 2770</a><br>
+    <a href="https://www.linkedin.com/company/blng-studio/" target="_blank">LinkedIn</a> &nbsp;—&nbsp;
+    <a href="https://www.instagram.com/blng_studio/" target="_blank">Instagram</a>
+  </div>
+  <div class="footer-right">
+    <a href="#" id="newsletter-signup-trigger">Newsletter</a><br>
+    <a href="legal.html">Legal &amp; Privacy Notice</a><br>
+    &copy; 2027 blng studio
+  </div>
+</footer>
+<div id="newsletter-modal" class="newsletter-modal" role="dialog" aria-modal="true" aria-label="Newsletter signup">
+  <div class="newsletter-modal-box">
+    <div class="newsletter-modal-bar">
+      <button id="newsletter-modal-close" class="newsletter-modal-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <iframe class="newsletter-form-frame" src="https://almondine-guarantee-633.notion.site/ebd//4401bd1bfbc580929f82fca999519492" title="blng studio newsletter signup" width="100%" height="600" allowfullscreen></iframe>
+  </div>
+</div>
+<script>
+(function() {
+  'use strict';
+  var modal = document.getElementById('newsletter-modal');
+  var trigger = document.getElementById('newsletter-signup-trigger');
+  var closeBtn = document.getElementById('newsletter-modal-close');
+  function openModal(e) {
+    e.preventDefault();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (trigger) trigger.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  // Mark JS as loaded — enables scroll reveal hiding; without this, all content is visible by default
+  document.body.classList.add('js-loaded');
+
+  // Footer random color
+  var footerBgColors = ['#FFD67C','#B8CE88','#D98E6A'];
+  document.querySelector('footer').style.background = footerBgColors[Math.floor(Math.random() * footerBgColors.length)];
+
+  // ─── CURSOR (pointer devices only) ───
+  if (!window.matchMedia('(hover: none)').matches) {
+    var cursor = document.getElementById('cursor');
+
+    document.addEventListener('mousemove', function(e) {
+      cursor.style.left    = e.clientX + 'px';
+      cursor.style.top     = e.clientY + 'px';
+      cursor.style.opacity = '1';
+      var footerEl = document.querySelector('footer');
+      var onTerracottaFooter = false;
+      if (footerEl) {
+        var fr = footerEl.getBoundingClientRect();
+        if (e.clientX >= fr.left && e.clientX <= fr.right && e.clientY >= fr.top && e.clientY <= fr.bottom) {
+          onTerracottaFooter = window.getComputedStyle(footerEl).backgroundColor === 'rgb(217, 142, 106)';
+        }
+      }
+      cursor.classList.toggle('cursor-on-porcelain', onTerracottaFooter);
+    });
+    document.addEventListener('mouseleave', function() {
+      cursor.style.opacity = '0';
+    });
+
+    document.querySelectorAll('a, button').forEach(function(el) {
+      el.addEventListener('mouseenter', function() {
+        cursor.classList.add('cursor-outline');
+      });
+      el.addEventListener('mouseleave', function() {
+        cursor.classList.remove('cursor-outline');
+      });
+    });
+  }
+
+  // ─── SCROLL REVEAL ───
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(function(el) { observer.observe(el); });
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5157d2ec6bb74ca8b1f7267d65a83efc"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
